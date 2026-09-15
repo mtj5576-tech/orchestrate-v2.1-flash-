@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "orchestrate-v21flash-deepseek"
+version = "0.1.0"
+description = "Independent generic proposal, challenge, response, and decision-brief framework for Codex and DeepSeek"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+v21flash = "orchestrate_v21flash_deepseek.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,14 @@
+{
+  "id": "quick-task",
+  "title": "Quick V2.1FlashDeepSeek smoke task",
+  "owner": "deepseek",
+  "task_type": "code",
+  "prompt": "Return a short execution summary. Do not modify project files.",
+  "dependencies": [],
+  "max_attempts": 1,
+  "artifacts": [],
+  "acceptance_criteria": [
+    "Return a non-empty execution summary."
+  ],
+  "output_contains": []
+}

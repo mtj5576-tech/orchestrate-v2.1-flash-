@@ -1,0 +1,47 @@
+{
+  "agents": {
+    "codex": {
+      "role": "planner",
+      "description": "Plan, review, and integrate lightweight task results",
+      "command": "codex",
+      "args": [
+        "exec",
+        "--json",
+        "--enable",
+        "skip_host_skill_discovery",
+        "--disable",
+        "plugins",
+        "--disable",
+        "recommended_plugins",
+        "--disable",
+        "remote_plugin",
+        "--skip-git-repo-check",
+        "-C",
+        "{workspace}",
+        "-s",
+        "workspace-write",
+        "-o",
+        "{result_path}",
+        "{prompt}"
+      ],
+      "timeout_seconds": 1200,
+      "permission_mode": "workspace-write",
+      "env": {}
+    },
+    "deepseek": {
+      "role": "worker",
+      "description": "Execute implementation, environment, and test tasks",
+      "command": "%APPDATA%\\DSH Desktop\\host-commands\\desktop\\bin\\dsh.cmd",
+      "args": [
+        "--profile",
+        "headless",
+        "{prompt}"
+      ],
+      "timeout_seconds": 1200,
+      "permission_mode": "workspace-write",
+      "env": {
+        "DSH_PERMISSION_MODE": "workspace-write"
+      }
+    }
+  }
+}

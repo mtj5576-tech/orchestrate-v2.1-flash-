@@ -1,0 +1,31 @@
+{
+  "goal": "Validate the V2.1FlashDeepSeek lightweight execution path",
+  "tasks": [
+    {
+      "id": "inspect",
+      "title": "Inspect the workspace",
+      "owner": "deepseek",
+      "task_type": "environment",
+      "prompt": "Inspect the current workspace and return a short environment summary. Do not modify files.",
+      "dependencies": [],
+      "max_attempts": 1,
+      "artifacts": [],
+      "acceptance_criteria": [
+        "Return a non-empty environment summary."
+      ]
+    },
+    {
+      "id": "summarize",
+      "title": "Summarize the inspection",
+      "owner": "codex",
+      "task_type": "integration",
+      "prompt": "Read the previous task evidence and produce a concise final summary. Do not invent facts.",
+      "dependencies": ["inspect"],
+      "max_attempts": 1,
+      "artifacts": [],
+      "acceptance_criteria": [
+        "Summarize only the available evidence."
+      ]
+    }
+  ]
+}

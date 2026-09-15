@@ -216,3 +216,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# V2.1FlashDeepSeek runtime output
+bus/
+reports/
